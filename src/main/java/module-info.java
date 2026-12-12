@@ -5,5 +5,7 @@ module com.example.sistemagimnasio {
     requires org.xerial.sqlitejdbc;
 
     opens com.example.sistemagimnasio to javafx.fxml;
+    opens com.example.sistemagimnasio.model to javafx.base;
+
     exports com.example.sistemagimnasio;
 }
