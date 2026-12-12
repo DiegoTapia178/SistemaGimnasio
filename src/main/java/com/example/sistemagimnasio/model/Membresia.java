@@ -3,23 +3,56 @@ package com.example.sistemagimnasio.model;
 public abstract class Membresia {
 
     private String codigo;
+    private Cliente cliente;
     private boolean entrenador;
     private String estado;
 
-    public Membresia(String codigo, boolean entrenador) {
+    public Membresia(String codigo, Cliente cliente, boolean entrenador) {
         setCodigo(codigo);
+        setCliente(cliente);
         setEntrenador(entrenador);
         this.estado = "Recientemente suscrito";
     }
 
-    public Membresia(String codigo, boolean entrenador, String estado) {
+    public Membresia(String codigo, Cliente cliente, boolean entrenador, String estado) {
         setCodigo(codigo);
+        setCliente(cliente);
         setEntrenador(entrenador);
         setEstado(estado);
     }
 
     public String getCodigo() {
         return codigo;
+    }
+
+    public Cliente getCliente(){
+        return cliente;
+    }
+    public void setCliente(Cliente cliente){
+        if (cliente == null){
+            throw new IllegalArgumentException("La membresia debe estar asociada a un cliente");
+        }
+        this.cliente = cliente;
+    }
+
+    public String getNombreCliente(){
+        return cliente.getNombre();
+    }
+
+    public String getApellidoCliente(){
+        return cliente.getApellido();
+    }
+
+    public String getRutCliente(){
+        return cliente.getRut();
+    }
+
+    public String getTelefonoCliente(){
+        return cliente.getTelefono();
+    }
+
+    public String getCorreoCliente(){
+        return cliente.getCorreo();
     }
 
     private void setCodigo(String codigo) {

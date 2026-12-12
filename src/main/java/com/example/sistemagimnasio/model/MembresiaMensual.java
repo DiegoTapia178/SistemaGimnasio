@@ -9,14 +9,14 @@ public class MembresiaMensual extends Membresia implements ConEntrenador {
     private String horario;
     private int diasPorSemana;
 
-    public MembresiaMensual(String codigo, boolean entrenador, String horario, int diasPorSemana) {
-        super(codigo, entrenador);
+    public MembresiaMensual(String codigo,Cliente cliente, boolean entrenador, String horario, int diasPorSemana) {
+        super(codigo, cliente, entrenador);
         setHorario(horario);
         setDiasPorSemana(diasPorSemana);
     }
 
-    public MembresiaMensual(String codigo, boolean entrenador, String estado, String horario, int diasPorSemana) {
-        super(codigo, entrenador, estado);
+    public MembresiaMensual(String codigo, Cliente cliente, boolean entrenador, String estado, String horario, int diasPorSemana) {
+        super(codigo, cliente, entrenador, estado);
         setHorario(horario);
         setDiasPorSemana(diasPorSemana);
     }

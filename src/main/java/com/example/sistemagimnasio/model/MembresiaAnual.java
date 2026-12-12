@@ -9,14 +9,14 @@ public class MembresiaAnual extends Membresia implements ConEntrenador {
     private int cuotas;
     private boolean evaluacionNutricional;
 
-    public MembresiaAnual(String codigo, boolean entrenador, int cuotas, boolean evaluacionNutricional) {
-        super(codigo, entrenador);
+    public MembresiaAnual(String codigo, Cliente cliente, boolean entrenador, int cuotas, boolean evaluacionNutricional) {
+        super(codigo, cliente, entrenador);
         setCuotas(cuotas);
         setEvaluacionNutricional(evaluacionNutricional);
     }
 
-    public MembresiaAnual(String codigo, boolean entrenador, String estado, int cuotas, boolean evaluacionNutricional) {
-        super(codigo, entrenador, estado);
+    public MembresiaAnual(String codigo, Cliente cliente, boolean entrenador, String estado, int cuotas, boolean evaluacionNutricional) {
+        super(codigo, cliente, entrenador, estado);
         setCuotas(cuotas);
         setEvaluacionNutricional(evaluacionNutricional);
     }
