@@ -1,5 +1,8 @@
 package com.example.sistemagimnasio;
 
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import java.util.Optional;
 import com.example.sistemagimnasio.model.MembresiaAnual;
 import com.example.sistemagimnasio.model.MembresiaMensual;
 import com.example.sistemagimnasio.dao.MembresiaDAOImpl;
@@ -157,6 +160,35 @@ public class PrincipalController {
             lblMensaje.setText(e.getMessage());
         } catch (SQLException e) {
             lblMensaje.setText("Error al actualizar en la base de datos");
+        }
+    }
+    @FXML
+    private void eliminarMembresia() {
+        Membresia m = tablaMembresias.getSelectionModel().getSelectedItem();
+        if (m == null) {
+            lblMensaje.setText("Selecciona una membresía de la tabla");
+            return;
+        }
+        if (m.estaVencida()) {
+            lblMensaje.setText("Una membresía vencida no se puede eliminar");
+            return;
+        }
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        alerta.setTitle("Eliminar membresía");
+        alerta.setHeaderText("¿Eliminar la membresía " + m.getCodigo() + "?");
+        alerta.setContentText("Cliente: " + m.getNombreCliente() + " " + m.getApellidoCliente()
+                + ". Esta acción no se puede deshacer.");
+        Optional<ButtonType> respuesta = alerta.showAndWait();
+        if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
+            try {
+                repositorio.eliminar(m);
+                cargarTabla();
+                lblMensaje.setText("Membresía eliminada");
+            } catch (IllegalArgumentException e) {
+                lblMensaje.setText(e.getMessage());
+            } catch (SQLException e) {
+                lblMensaje.setText("Error al eliminar en la base de datos");
+            }
         }
     }
 }
