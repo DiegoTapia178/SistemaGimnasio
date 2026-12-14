@@ -1,5 +1,7 @@
 package com.example.sistemagimnasio;
 
+import com.example.sistemagimnasio.model.MembresiaAnual;
+import com.example.sistemagimnasio.model.MembresiaMensual;
 import com.example.sistemagimnasio.dao.MembresiaDAOImpl;
 import com.example.sistemagimnasio.model.Membresia;
 import com.example.sistemagimnasio.repository.GimnasioRepository;
@@ -126,5 +128,35 @@ public class PrincipalController {
             lblMensaje.setText("No se pudo abrir el formulario");
         }
     }
-
+    @FXML
+    private void avanzarEstado() {
+        Membresia m = tablaMembresias.getSelectionModel().getSelectedItem();
+        if (m == null) {
+            lblMensaje.setText("Selecciona una membresía de la tabla");
+            return;
+        }
+        if (m.estaVencida()) {
+            lblMensaje.setText("Una membresía vencida no se puede modificar");
+            return;
+        }
+        String nuevo = m.getSiguienteEstado();
+        Membresia copia;
+        if (m instanceof MembresiaMensual mm) {
+            copia = new MembresiaMensual(m.getCodigo(), m.getCliente(), m.isEntrenador(),
+                    nuevo, mm.getHorario(), mm.getDiasPorSemana());
+        } else {
+            MembresiaAnual ma = (MembresiaAnual) m;
+            copia = new MembresiaAnual(m.getCodigo(), m.getCliente(), m.isEntrenador(),
+                    nuevo, ma.getCuotas(), ma.isEvaluacionNutricional());
+        }
+        try {
+            repositorio.actualizar(copia);
+            cargarTabla();
+            lblMensaje.setText("Estado cambiado a: " + nuevo);
+        } catch (IllegalArgumentException e) {
+            lblMensaje.setText(e.getMessage());
+        } catch (SQLException e) {
+            lblMensaje.setText("Error al actualizar en la base de datos");
+        }
+    }
 }
