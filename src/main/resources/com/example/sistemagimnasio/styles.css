@@ -50,10 +50,10 @@
 .table-row-cell:filled:selected { -fx-background-color: #f97316; }
 
 /* los  colores por estado (se activan con el controller) */
-.fila-reciente { -fx-background-color: #1e3a5f; }
-.fila-activo   { -fx-background-color: #14532d; }
-.fila-vencer   { -fx-background-color: #78531a; }
-.fila-vencido  { -fx-background-color: #6b1d1d; }
+.table-row-cell.fila-reciente { -fx-background-color: #1e3a5f; }
+.table-row-cell.fila-activo   { -fx-background-color: #14532d; }
+.table-row-cell.fila-vencer   { -fx-background-color: #78531a; }
+.table-row-cell.fila-vencido  { -fx-background-color: #6b1d1d; }
 
 .btn {
     -fx-text-fill: white;
@@ -73,3 +73,11 @@
 /* esta parte del css se comunica con el fxml del formulario*/
 .check { -fx-text-fill: white; }
 .btn-cancelar { -fx-background-color: #64748b; }
+
+.context-menu {
+    -fx-background-color: #222733;
+    -fx-background-radius: 6;
+}
+.context-menu .menu-item .label { -fx-text-fill: white; }
+.context-menu .menu-item:focused { -fx-background-color: #f97316; }
+.context-menu .menu-item:focused .label { -fx-text-fill: white; }

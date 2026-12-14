@@ -70,7 +70,7 @@
 
             <HBox spacing="10">
                 <Button fx:id="btnNueva" text="Nueva membresía" styleClass="btn, btn-registrar" onAction="#abrirFormulario"/>
-                <Button fx:id="btnEditar" text="Editar" styleClass="btn, btn-actualizar"/>
+                <Button fx:id="btnEditar" text="Editar" styleClass="btn, btn-actualizar" onAction="#editarMembresia"/>
                 <Button fx:id="btnAvanzar" text="Avanzar estado" styleClass="btn, btn-avanzar" onAction="#avanzarEstado"/>
                 <Button fx:id="btnEliminar" text="Eliminar" styleClass="btn, btn-eliminar" onAction="#eliminarMembresia"/>
             </HBox>

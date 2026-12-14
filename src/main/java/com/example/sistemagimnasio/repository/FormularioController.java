@@ -36,8 +36,10 @@ public class FormularioController {
     @FXML private Button btnGuardar;
     @FXML private Button btnCancelar;
 
+
     private GimnasioRepository repositorio;
     private boolean guardado = false;
+    private Membresia original;
 
     @FXML
     public void initialize() {
@@ -68,6 +70,26 @@ public class FormularioController {
     public boolean isGuardado() {
         return guardado;
     }
+    public void setMembresia(Membresia m) {
+        original = m;
+        lblTituloForm.setText("Editar membresía");
+        txtNombre.setText(m.getNombreCliente());
+        txtApellido.setText(m.getApellidoCliente());
+        txtRut.setText(m.getRutCliente());
+        txtTelefono.setText(m.getTelefonoCliente());
+        txtCorreo.setText(m.getCorreoCliente());
+        chkEntrenador.setSelected(m.isEntrenador());
+        cmbTipoForm.setValue(m.getTipo());
+        cmbTipoForm.setDisable(true);
+        if (m instanceof MembresiaMensual mm) {
+            cmbHorario.setValue(mm.getHorario());
+            cmbDias.setValue(mm.getDiasPorSemana());
+        } else {
+            MembresiaAnual ma = (MembresiaAnual) m;
+            cmbCuotas.setValue(ma.getCuotas());
+            chkNutricional.setSelected(ma.isEvaluacionNutricional());
+        }
+    }
 
     private void actualizarTipo() {
         boolean mensual = "Mensual".equals(cmbTipoForm.getValue());
@@ -85,15 +107,27 @@ public class FormularioController {
                     txtTelefono.getText().trim(),
                     txtCorreo.getText().trim());
             boolean entrenador = chkEntrenador.isSelected();
+            boolean mensual = "Mensual".equals(cmbTipoForm.getValue());
+            boolean edicion = original != null;
             Membresia membresia;
-            if ("Mensual".equals(cmbTipoForm.getValue())) {
-                membresia = new MembresiaMensual(generarCodigo("MEN"), cliente, entrenador,
+            if (mensual) {
+                membresia = edicion
+                        ? new MembresiaMensual(original.getCodigo(), cliente, entrenador, original.getEstado(),
+                        cmbHorario.getValue(), cmbDias.getValue())
+                        : new MembresiaMensual(generarCodigo("MEN"), cliente, entrenador,
                         cmbHorario.getValue(), cmbDias.getValue());
             } else {
-                membresia = new MembresiaAnual(generarCodigo("ANU"), cliente, entrenador,
+                membresia = edicion
+                        ? new MembresiaAnual(original.getCodigo(), cliente, entrenador, original.getEstado(),
+                        cmbCuotas.getValue(), chkNutricional.isSelected())
+                        : new MembresiaAnual(generarCodigo("ANU"), cliente, entrenador,
                         cmbCuotas.getValue(), chkNutricional.isSelected());
             }
-            repositorio.registrar(membresia);
+            if (edicion) {
+                repositorio.actualizar(membresia);
+            } else {
+                repositorio.registrar(membresia);
+            }
             guardado = true;
             cerrar();
         } catch (IllegalArgumentException e) {

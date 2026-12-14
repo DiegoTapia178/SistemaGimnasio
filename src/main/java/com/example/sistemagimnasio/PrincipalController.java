@@ -1,5 +1,6 @@
 package com.example.sistemagimnasio;
 
+import javafx.scene.control.TableRow;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import java.util.Optional;
@@ -57,6 +58,10 @@ public class PrincipalController {
         }
         configurarColumnas();
         configurarFiltros();
+        configurarColumnas();
+        configurarColoresFilas();
+        configurarFiltros();
+        cargarTabla();
         cargarTabla();
     }
 
@@ -112,20 +117,27 @@ public class PrincipalController {
     }
     @FXML
     private void abrirFormulario() {
+        mostrarFormulario(null);
+    }
+
+    private void mostrarFormulario(Membresia aEditar) {
         try {
             FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("formulario-view.fxml"));
             Scene escena = new Scene(loader.load());
             escena.getStylesheets().add(HelloApplication.class.getResource("styles.css").toExternalForm());
             FormularioController form = loader.getController();
             form.setRepositorio(repositorio);
+            if (aEditar != null) {
+                form.setMembresia(aEditar);
+            }
             Stage ventana = new Stage();
-            ventana.setTitle("Nueva membresía");
+            ventana.setTitle(aEditar == null ? "Nueva membresía" : "Editar membresía");
             ventana.initModality(Modality.APPLICATION_MODAL);
             ventana.setScene(escena);
             ventana.showAndWait();
             if (form.isGuardado()) {
                 cargarTabla();
-                lblMensaje.setText("Membresía registrada");
+                lblMensaje.setText(aEditar == null ? "Membresía registrada" : "Membresía actualizada");
             }
         } catch (IOException e) {
             lblMensaje.setText("No se pudo abrir el formulario");
@@ -190,5 +202,37 @@ public class PrincipalController {
                 lblMensaje.setText("Error al eliminar en la base de datos");
             }
         }
+    }
+    @FXML
+    private void editarMembresia() {
+        Membresia m = tablaMembresias.getSelectionModel().getSelectedItem();
+        if (m == null) {
+            lblMensaje.setText("Selecciona una membresía de la tabla");
+            return;
+        }
+        if (m.estaVencida()) {
+            lblMensaje.setText("Una membresía vencida no se puede editar");
+            return;
+        }
+        mostrarFormulario(m);
+    }
+    private void configurarColoresFilas() {
+        tablaMembresias.setRowFactory(tv -> new TableRow<Membresia>() {
+            @Override
+            protected void updateItem(Membresia m, boolean vacio) {
+                super.updateItem(m, vacio);
+                getStyleClass().removeAll("fila-reciente", "fila-activo", "fila-vencer", "fila-vencido");
+                if (vacio || m == null) {
+                    return;
+                }
+                switch (m.getEstado()) {
+                    case "Recientemente suscrito" -> getStyleClass().add("fila-reciente");
+                    case "Activo" -> getStyleClass().add("fila-activo");
+                    case "A punto de vencer" -> getStyleClass().add("fila-vencer");
+                    case "Vencido" -> getStyleClass().add("fila-vencido");
+                    default -> { }
+                }
+            }
+        });
     }
 }
