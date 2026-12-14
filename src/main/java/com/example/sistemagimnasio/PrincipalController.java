@@ -13,6 +13,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import java.io.IOException;
 
 import java.sql.SQLException;
 
@@ -100,4 +105,26 @@ public class PrincipalController {
         lblCupos.setText(repositorio.contarVigentes("Mensual") + "/" + repositorio.getCupoMaximo("Mensual")
                 + " · " + repositorio.contarVigentes("Anual") + "/" + repositorio.getCupoMaximo("Anual"));
     }
+    @FXML
+    private void abrirFormulario() {
+        try {
+            FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("formulario-view.fxml"));
+            Scene escena = new Scene(loader.load());
+            escena.getStylesheets().add(HelloApplication.class.getResource("styles.css").toExternalForm());
+            FormularioController form = loader.getController();
+            form.setRepositorio(repositorio);
+            Stage ventana = new Stage();
+            ventana.setTitle("Nueva membresía");
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.setScene(escena);
+            ventana.showAndWait();
+            if (form.isGuardado()) {
+                cargarTabla();
+                lblMensaje.setText("Membresía registrada");
+            }
+        } catch (IOException e) {
+            lblMensaje.setText("No se pudo abrir el formulario");
+        }
+    }
+
 }
