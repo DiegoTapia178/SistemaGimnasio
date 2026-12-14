@@ -6,6 +6,7 @@ public abstract class Membresia {
     private Cliente cliente;
     private boolean entrenador;
     private String estado;
+    private String imagen;
 
     public Membresia(String codigo, Cliente cliente, boolean entrenador) {
         setCodigo(codigo);
@@ -23,6 +24,14 @@ public abstract class Membresia {
 
     public String getCodigo() {
         return codigo;
+    }
+
+    public String getImagen() {
+        return imagen;
+    }
+
+    public void setImagen(String imagen) {
+        this.imagen = imagen;
     }
 
     public Cliente getCliente(){

@@ -1,3 +1,4 @@
+
 package com.example.sistemagimnasio.dao;
 
 import com.example.sistemagimnasio.model.Membresia;
@@ -18,7 +19,7 @@ public class MembresiaDAOImpl implements MembresiaDAO {
 
     @Override
     public void guardar(Membresia membresia) throws SQLException {
-        String sql = "INSERT INTO membresias (codigo, tipo, rut_cliente, entrenador, estado, horario, dias_por_semana, cuotas, evaluacion_nutricional) " + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO membresias (codigo, tipo, rut_cliente, entrenador, estado, horario, dias_por_semana, cuotas, evaluacion_nutricional, imagen) " + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conexion = ConexionDB.conectar()) {
             guardarCliente(conexion, membresia.getCliente());
@@ -46,6 +47,7 @@ public class MembresiaDAOImpl implements MembresiaDAO {
                     sentencia.setInt(9, anual.isEvaluacionNutricional() ? 1 : 0);
                 }
 
+                sentencia.setString(10, membresia.getImagen());
                 sentencia.executeUpdate();
 
             }
@@ -56,7 +58,7 @@ public class MembresiaDAOImpl implements MembresiaDAO {
     public List<Membresia> listarTodos() throws SQLException {
         List<Membresia> membresias = new ArrayList<>();
 
-        String sql = "SELECT m.codigo, m.tipo, m.rut_cliente, m.entrenador, m.estado, m.horario, m.dias_por_semana, m.cuotas, m.evaluacion_nutricional, " + "c.nombre, c.apellido, c.telefono, c.correo " + "FROM membresias m INNER JOIN clientes c ON m.rut_cliente = c.rut";
+        String sql = "SELECT m.codigo, m.tipo, m.rut_cliente, m.entrenador, m.estado, m.horario, m.dias_por_semana, m.cuotas, m.evaluacion_nutricional, m.imagen, " + "c.nombre, c.apellido, c.telefono, c.correo " + "FROM membresias m INNER JOIN clientes c ON m.rut_cliente = c.rut";
 
         try (Connection conexion = ConexionDB.conectar(); PreparedStatement sentencia = conexion.prepareStatement(sql); ResultSet resultado = sentencia.executeQuery()) {
             while (resultado.next()) {
@@ -72,12 +74,14 @@ public class MembresiaDAOImpl implements MembresiaDAO {
                     int diasPorSemana = resultado.getInt("dias_por_semana");
 
                     MembresiaMensual mensual = new MembresiaMensual(codigo, cliente, entrenador, estado, horario, diasPorSemana);
+                    mensual.setImagen(resultado.getString("imagen"));
                     membresias.add(mensual);
                 } else if (tipo.equals("Anual")) {
                     int cuotas = resultado.getInt("cuotas");
                     boolean evaluacionNutricional = resultado.getInt("evaluacion_nutricional") == 1;
 
                     MembresiaAnual anual = new MembresiaAnual(codigo, cliente, entrenador, estado, cuotas, evaluacionNutricional);
+                    anual.setImagen(resultado.getString("imagen"));
                     membresias.add(anual);
                 }
             }
@@ -87,7 +91,7 @@ public class MembresiaDAOImpl implements MembresiaDAO {
 
     @Override
     public boolean actualizar(Membresia membresia) throws SQLException {
-        String sql = "UPDATE membresias SET " + "tipo = ?, " + "rut_cliente = ?, " + "entrenador = ?," + "estado = ?," + "horario = ?," + "dias_por_semana = ?," + "cuotas = ?, " + "evaluacion_nutricional = ? " + " WHERE codigo = ?";
+        String sql = "UPDATE membresias SET " + "tipo = ?, " + "rut_cliente = ?, " + "entrenador = ?," + "estado = ?," + "horario = ?," + "dias_por_semana = ?," + "cuotas = ?, " + "evaluacion_nutricional = ?, " + "imagen = ? " + " WHERE codigo = ?";
 
         try (Connection conexion = ConexionDB.conectar()) {
             guardarCliente(conexion, membresia.getCliente());
@@ -114,7 +118,8 @@ public class MembresiaDAOImpl implements MembresiaDAO {
                     sentencia.setInt(8, anual.isEvaluacionNutricional() ? 1 : 0);
                 }
 
-                sentencia.setString(9, membresia.getCodigo());
+                sentencia.setString(9, membresia.getImagen());
+                sentencia.setString(10, membresia.getCodigo());
 
                 int filas = sentencia.executeUpdate();
                 return filas > 0;

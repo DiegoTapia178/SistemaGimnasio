@@ -6,6 +6,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.image.ImageView?>
 
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.example.sistemagimnasio.FormularioController"
@@ -48,6 +49,12 @@
     </HBox>
 
     <CheckBox fx:id="chkEntrenador" text="Incluir entrenador personal" styleClass="check"/>
+
+    <Label text="FOTO DEL CLIENTE" styleClass="etiqueta"/>
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <ImageView fx:id="imgFoto" fitWidth="70" fitHeight="70" preserveRatio="true"/>
+        <Button fx:id="btnFoto" text="Elegir foto" styleClass="btn, btn-actualizar"/>
+    </HBox>
 
     <Label fx:id="lblErrorForm" styleClass="mensaje" wrapText="true"/>
 

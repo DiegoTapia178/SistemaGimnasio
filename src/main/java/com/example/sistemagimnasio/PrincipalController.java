@@ -24,6 +24,10 @@ import javafx.scene.Scene;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import java.io.IOException;
+import javafx.scene.control.TableCell;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import java.io.File;
 
 import java.sql.SQLException;
 
@@ -43,6 +47,7 @@ public class PrincipalController {
     @FXML private TableColumn<Membresia, String> colEntrenador;
     @FXML private TableColumn<Membresia, String> colEstado;
     @FXML private TableColumn<Membresia, String> colPrecio;
+    @FXML private TableColumn<Membresia, String> colFoto;
 
     private GimnasioRepository repositorio;
     private final ObservableList<Membresia> datos = FXCollections.observableArrayList();
@@ -57,15 +62,27 @@ public class PrincipalController {
             return;
         }
         configurarColumnas();
-        configurarFiltros();
-        configurarColumnas();
         configurarColoresFilas();
         configurarFiltros();
-        cargarTabla();
         cargarTabla();
     }
 
     private void configurarColumnas() {
+        colFoto.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getImagen()));
+        colFoto.setCellFactory(col -> new TableCell<Membresia, String>() {
+            private final ImageView vista = new ImageView();
+
+            @Override
+            protected void updateItem(String ruta, boolean vacio) {
+                super.updateItem(ruta, vacio);
+                if (vacio || ruta == null || !new File(ruta).exists()) {
+                    setGraphic(null);
+                } else {
+                    vista.setImage(new Image(new File(ruta).toURI().toString(), 36, 36, true, true));
+                    setGraphic(vista);
+                }
+            }
+        });
         colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
         colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
         colCliente.setCellValueFactory(c -> new SimpleStringProperty(
@@ -164,6 +181,7 @@ public class PrincipalController {
             copia = new MembresiaAnual(m.getCodigo(), m.getCliente(), m.isEntrenador(),
                     nuevo, ma.getCuotas(), ma.isEvaluacionNutricional());
         }
+        copia.setImagen(m.getImagen());
         try {
             repositorio.actualizar(copia);
             cargarTabla();

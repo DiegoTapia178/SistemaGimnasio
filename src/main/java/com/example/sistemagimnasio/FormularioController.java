@@ -13,6 +13,14 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.stage.FileChooser;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 import java.sql.SQLException;
 
@@ -35,6 +43,9 @@ public class FormularioController {
     @FXML private Label lblErrorForm;
     @FXML private Button btnGuardar;
     @FXML private Button btnCancelar;
+    @FXML private ImageView imgFoto;
+    @FXML private Button btnFoto;
+    private String rutaImagen;
 
 
     private GimnasioRepository repositorio;
@@ -61,6 +72,7 @@ public class FormularioController {
 
         btnGuardar.setOnAction(e -> guardar());
         btnCancelar.setOnAction(e -> cerrar());
+        btnFoto.setOnAction(e -> elegirFoto());
     }
 
     public void setRepositorio(GimnasioRepository repositorio) {
@@ -89,6 +101,8 @@ public class FormularioController {
             cmbCuotas.setValue(ma.getCuotas());
             chkNutricional.setSelected(ma.isEvaluacionNutricional());
         }
+        rutaImagen = m.getImagen();
+        mostrarFoto();
     }
 
     private void actualizarTipo() {
@@ -122,7 +136,9 @@ public class FormularioController {
                         cmbCuotas.getValue(), chkNutricional.isSelected())
                         : new MembresiaAnual(generarCodigo("ANU"), cliente, entrenador,
                         cmbCuotas.getValue(), chkNutricional.isSelected());
+
             }
+            membresia.setImagen(rutaImagen);
             if (edicion) {
                 repositorio.actualizar(membresia);
             } else {
@@ -150,5 +166,30 @@ public class FormularioController {
     private void cerrar() {
         ((Stage) btnCancelar.getScene().getWindow()).close();
     }
-    
+    private void elegirFoto() {
+        FileChooser selector = new FileChooser();
+        selector.setTitle("Elegir foto del cliente");
+        selector.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Imágenes", "*.png", "*.jpg", "*.jpeg"));
+        File archivo = selector.showOpenDialog(btnFoto.getScene().getWindow());
+        if (archivo == null) {
+            return;
+        }
+        try {
+            Path carpeta = Path.of("imagenes");
+            Files.createDirectories(carpeta);
+            Path destino = carpeta.resolve(System.currentTimeMillis() + "_" + archivo.getName());
+            Files.copy(archivo.toPath(), destino, StandardCopyOption.REPLACE_EXISTING);
+            rutaImagen = destino.toString();
+            mostrarFoto();
+        } catch (IOException e) {
+            lblErrorForm.setText("No se pudo copiar la imagen");
+        }
+    }
+
+    private void mostrarFoto() {
+        if (rutaImagen != null && new File(rutaImagen).exists()) {
+            imgFoto.setImage(new Image(new File(rutaImagen).toURI().toString(), 70, 70, true, true));
+        }
+    }
 }

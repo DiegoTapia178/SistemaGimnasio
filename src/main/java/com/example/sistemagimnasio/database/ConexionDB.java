@@ -30,7 +30,7 @@ public class ConexionDB {
     public static void crearTabla() throws SQLException {
         String sqlClientes = "CREATE TABLE IF NOT EXISTS clientes (" + "rut TEXT PRIMARY KEY, " + "nombre TEXT NOT NULL, " + "apellido TEXT NOT NULL, " + "telefono TEXT NOT NULL, " + "correo TEXT NOT NULL)";
 
-        String sqlMembresias = "CREATE TABLE IF NOT EXISTS membresias (" + "codigo TEXT PRIMARY KEY, " + "tipo TEXT NOT NULL, " + "rut_cliente TEXT NOT NULL, " + "entrenador INTEGER NOT NULL, " + "estado TEXT NOT NULL, " + "horario TEXT, " + "dias_por_semana INTEGER, " + "cuotas INTEGER, " + "evaluacion_nutricional INTEGER, " + "FOREIGN KEY (rut_cliente) REFERENCES clientes(rut)) ";
+        String sqlMembresias = "CREATE TABLE IF NOT EXISTS membresias (" + "codigo TEXT PRIMARY KEY, " + "tipo TEXT NOT NULL, " + "rut_cliente TEXT NOT NULL, " + "entrenador INTEGER NOT NULL, " + "estado TEXT NOT NULL, " + "horario TEXT, " + "dias_por_semana INTEGER, " + "cuotas INTEGER, " + "evaluacion_nutricional INTEGER, " + "imagen TEXT, " + "FOREIGN KEY (rut_cliente) REFERENCES clientes(rut)) ";
 
         Connection conexion = null;
 
@@ -39,10 +39,14 @@ public class ConexionDB {
             try (Statement sentencia = conexion.createStatement()) {
                 sentencia.execute(sqlClientes);
                 sentencia.execute(sqlMembresias);
+                try {
+                    sentencia.execute("ALTER TABLE membresias ADD COLUMN imagen TEXT");
+                } catch (SQLException e) {
+                    // la columna ya existe: no pasa nada
+                }
             }
         } finally {
             cerrar(conexion);
         }
     }
-
 }

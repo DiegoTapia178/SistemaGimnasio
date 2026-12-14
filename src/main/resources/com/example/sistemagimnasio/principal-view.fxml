@@ -65,6 +65,7 @@
                     <TableColumn fx:id="colEntrenador" text="Entrenador" prefWidth="110"/>
                     <TableColumn fx:id="colEstado" text="Estado" prefWidth="190"/>
                     <TableColumn fx:id="colPrecio" text="Precio" prefWidth="120"/>
+                    <TableColumn fx:id="colFoto" text="Foto" prefWidth="70"/>
                 </columns>
             </TableView>
 
