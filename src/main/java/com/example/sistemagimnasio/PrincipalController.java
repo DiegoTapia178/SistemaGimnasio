@@ -6,6 +6,7 @@ import com.example.sistemagimnasio.repository.GimnasioRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
@@ -34,6 +35,7 @@ public class PrincipalController {
 
     private GimnasioRepository repositorio;
     private final ObservableList<Membresia> datos = FXCollections.observableArrayList();
+    private FilteredList<Membresia> filtrados;
 
     @FXML
     public void initialize() {
@@ -44,6 +46,7 @@ public class PrincipalController {
             return;
         }
         configurarColumnas();
+        configurarFiltros();
         cargarTabla();
     }
 
@@ -61,6 +64,40 @@ public class PrincipalController {
 
     private void cargarTabla() {
         datos.setAll(repositorio.listarTodos());
-        tablaMembresias.setItems(datos);
+        actualizarIndicadores();
+    }
+
+    private void configurarFiltros() {
+        cmbTipo.getItems().addAll("Todos", "Mensual", "Anual");
+        cmbTipo.setValue("Todos");
+        filtrados = new FilteredList<>(datos, m -> true);
+        tablaMembresias.setItems(filtrados);
+        txtBuscar.textProperty().addListener((obs, viejo, nuevo) -> aplicarFiltro());
+        cmbTipo.valueProperty().addListener((obs, viejo, nuevo) -> aplicarFiltro());
+    }
+
+    private void aplicarFiltro() {
+        String texto = txtBuscar.getText().trim().toLowerCase();
+        String tipo = cmbTipo.getValue();
+        filtrados.setPredicate(m -> {
+            boolean okTipo = tipo == null || tipo.equals("Todos") || m.getTipo().equals(tipo);
+            boolean okTexto = texto.isEmpty()
+                    || m.getCodigo().toLowerCase().contains(texto)
+                    || m.getNombreCliente().toLowerCase().contains(texto)
+                    || m.getApellidoCliente().toLowerCase().contains(texto)
+                    || m.getRutCliente().toLowerCase().contains(texto);
+            return okTipo && okTexto;
+        });
+    }
+
+    private void actualizarIndicadores() {
+        double suma = 0;
+        for (Membresia m : datos) {
+            suma += m.getPrecio();
+        }
+        lblTotal.setText(String.valueOf(datos.size()));
+        lblSuma.setText(String.format("$%,.0f", suma));
+        lblCupos.setText(repositorio.contarVigentes("Mensual") + "/" + repositorio.getCupoMaximo("Mensual")
+                + " · " + repositorio.contarVigentes("Anual") + "/" + repositorio.getCupoMaximo("Anual"));
     }
 }

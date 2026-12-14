@@ -69,3 +69,6 @@
 .btn-eliminar   { -fx-background-color: #e5484d; }
 
 .mensaje { -fx-text-fill: #f97316; -fx-font-size: 13px; }
+
+.check { -fx-text-fill: white; }
+.btn-cancelar { -fx-background-color: #64748b; }
