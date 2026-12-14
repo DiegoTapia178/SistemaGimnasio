@@ -16,5 +16,6 @@ CREATE TABLE IF NOT EXISTS membresias(
     dias_por_semana INTEGER,
     cuotas INTEGER,
     evaluacion_nutricional INTEGER,
+    imagen TEXT,
     FOREIGN KEY (rut_cliente) REFERENCES clientes(rut)
 );
