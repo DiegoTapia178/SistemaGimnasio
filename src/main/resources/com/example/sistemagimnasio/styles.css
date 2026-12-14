@@ -33,3 +33,39 @@
 }
 .text-field { -fx-pref-width: 360; -fx-padding: 8 12; }
 .choice-box .label { -fx-text-fill: white; }
+
+.table-view {
+    -fx-background-color: #181b22;
+    -fx-control-inner-background: #181b22;
+    -fx-table-cell-border-color: #232836;
+}
+.table-view .column-header-background { -fx-background-color: #222733; }
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #222733;
+    -fx-size: 38;
+}
+.table-view .column-header .label { -fx-text-fill: #f97316; -fx-font-weight: bold; }
+.table-row-cell { -fx-text-fill: white; }
+.table-row-cell .text { -fx-fill: white; }
+.table-row-cell:filled:selected { -fx-background-color: #f97316; }
+
+/* los  colores por estado (se activan con el controller) */
+.fila-reciente { -fx-background-color: #1e3a5f; }
+.fila-activo   { -fx-background-color: #14532d; }
+.fila-vencer   { -fx-background-color: #78531a; }
+.fila-vencido  { -fx-background-color: #6b1d1d; }
+
+.btn {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+}
+.btn:hover { -fx-opacity: 0.85; }
+.btn-registrar  { -fx-background-color: #e77110; }
+.btn-actualizar { -fx-background-color: #083687; }
+.btn-avanzar    { -fx-background-color: #e77110; }
+.btn-eliminar   { -fx-background-color: #e5484d; }
+
+.mensaje { -fx-text-fill: #f97316; -fx-font-size: 13px; }
