@@ -11,9 +11,9 @@ public class HelloApplication extends Application {
     public void start(Stage stage) throws Exception {
         System.setProperty("org.sqlite.tmpdir", System.getProperty("user.dir"));
         ConexionDB.crearTabla();
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("principal-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+        stage.setTitle("Iron Gym");
         stage.setScene(scene);
         stage.show();
     }
