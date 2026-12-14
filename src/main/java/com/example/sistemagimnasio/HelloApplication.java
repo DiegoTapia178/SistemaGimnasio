@@ -13,6 +13,7 @@ public class HelloApplication extends Application {
         ConexionDB.crearTabla();
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("principal-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 1280, 800);
+        scene.getStylesheets().add(HelloApplication.class.getResource("styles.css").toExternalForm());
         stage.setTitle("Iron Gym");
         stage.setScene(scene);
         stage.show();
