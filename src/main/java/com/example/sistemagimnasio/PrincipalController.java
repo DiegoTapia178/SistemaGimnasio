@@ -44,6 +44,7 @@ public class PrincipalController {
     @FXML private TableColumn<Membresia, String> colTipo;
     @FXML private TableColumn<Membresia, String> colCliente;
     @FXML private TableColumn<Membresia, String> colRut;
+    @FXML private TableColumn<Membresia, String> colCorreo;
     @FXML private TableColumn<Membresia, String> colEntrenador;
     @FXML private TableColumn<Membresia, String> colEstado;
     @FXML private TableColumn<Membresia, String> colPrecio;
@@ -88,6 +89,7 @@ public class PrincipalController {
         colCliente.setCellValueFactory(c -> new SimpleStringProperty(
                 c.getValue().getNombreCliente() + " " + c.getValue().getApellidoCliente()));
         colRut.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getRutCliente()));
+        colCorreo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCorreoCliente()));
         colEntrenador.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEntrenadorTexto()));
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado()));
         colPrecio.setCellValueFactory(c -> new SimpleStringProperty(

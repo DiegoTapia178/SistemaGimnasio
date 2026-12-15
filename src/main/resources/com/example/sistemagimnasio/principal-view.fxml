@@ -62,6 +62,7 @@
                     <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
                     <TableColumn fx:id="colCliente" text="Cliente" prefWidth="220"/>
                     <TableColumn fx:id="colRut" text="RUT" prefWidth="130"/>
+                    <TableColumn fx:id="colCorreo" text="Correo" prefWidth="200"/>
                     <TableColumn fx:id="colEntrenador" text="Entrenador" prefWidth="110"/>
                     <TableColumn fx:id="colEstado" text="Estado" prefWidth="190"/>
                     <TableColumn fx:id="colPrecio" text="Precio" prefWidth="120"/>
