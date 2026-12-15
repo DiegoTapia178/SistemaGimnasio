@@ -6,14 +6,18 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.io.File;
+
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws Exception {
-        System.setProperty("org.sqlite.tmpdir", System.getProperty("user.dir"));
+        new File(ConexionDB.CARPETA).mkdirs();
+        System.setProperty("org.sqlite.tmpdir" , ConexionDB.CARPETA);
         ConexionDB.crearTabla();
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("principal-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 1440, 860);
+        scene.getStylesheets().add(HelloApplication.class.getResource("styles.css").toExternalForm());
+        stage.setTitle("Iron Gym");
         stage.setScene(scene);
         stage.show();
     }
