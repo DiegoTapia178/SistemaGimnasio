@@ -1,5 +1,6 @@
 package com.example.sistemagimnasio;
 
+import com.example.sistemagimnasio.database.ConexionDB;
 import com.example.sistemagimnasio.model.Cliente;
 import com.example.sistemagimnasio.model.Membresia;
 import com.example.sistemagimnasio.model.MembresiaAnual;
@@ -176,7 +177,7 @@ public class FormularioController {
             return;
         }
         try {
-            Path carpeta = Path.of("imagenes");
+            Path carpeta = Path.of(ConexionDB.CARPETA, "imagenes");
             Files.createDirectories(carpeta);
             Path destino = carpeta.resolve(System.currentTimeMillis() + "_" + archivo.getName());
             Files.copy(archivo.toPath(), destino, StandardCopyOption.REPLACE_EXISTING);

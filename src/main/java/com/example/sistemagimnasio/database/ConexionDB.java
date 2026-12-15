@@ -1,5 +1,6 @@
 package com.example.sistemagimnasio.database;
 
+import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -7,15 +8,26 @@ import java.sql.Statement;
 
 public class ConexionDB {
 
-    public static final String URL = "jdbc:sqlite:gimnasio.db";
+    public static final String CARPETA = obtenerCarpeta();
+    public static final String URL = "jdbc:sqlite:" + CARPETA +File.separator + "gimnasio.db";
 
-    public static Connection conectar() throws SQLException {
+    private static String obtenerCarpeta(){
+        String rutaApp = System.getProperty("jpackage.app-path");
+        if (rutaApp != null){
+            return System.getProperty("user.home") + File.separator + "IronGym";
+        }
+        return System.getProperty("user.dir");
+    }
+
+    public static Connection conectar() throws SQLException{
+        new File(CARPETA).mkdirs();
         Connection conexion = DriverManager.getConnection(URL);
-        try (Statement sentencia = conexion.createStatement()) {
+        try(Statement sentencia = conexion.createStatement()){
             sentencia.execute("PRAGMA foreign_keys = ON");
         }
         return conexion;
     }
+
 
     public static void cerrar(Connection conexion) {
         if (conexion != null) {
@@ -42,7 +54,6 @@ public class ConexionDB {
                 try {
                     sentencia.execute("ALTER TABLE membresias ADD COLUMN imagen TEXT");
                 } catch (SQLException e) {
-                    // la columna ya existe: no pasa nada
                 }
             }
         } finally {
