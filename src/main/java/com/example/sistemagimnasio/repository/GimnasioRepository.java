@@ -53,6 +53,10 @@ public class GimnasioRepository {
             throw new IllegalArgumentException("Una membresia vencida no se puede editar");
         }
 
+        if (!membresiaActualizada.getRutCliente().equals(original.getRutCliente())){
+            throw new IllegalArgumentException("El rut del cliente no se puede editar");
+        }
+
         if (!membresiaActualizada.getEstado().equals(original.getEstado()) && !membresiaActualizada.getEstado().equals(original.getSiguienteEstado())){
             throw new IllegalArgumentException("El estado solo puede avanzar a: " + original.getSiguienteEstado() + ".");
 

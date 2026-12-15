@@ -94,6 +94,7 @@ public class FormularioController {
         chkEntrenador.setSelected(m.isEntrenador());
         cmbTipoForm.setValue(m.getTipo());
         cmbTipoForm.setDisable(true);
+        txtRut.setDisable(true);
         if (m instanceof MembresiaMensual mm) {
             cmbHorario.setValue(mm.getHorario());
             cmbDias.setValue(mm.getDiasPorSemana());
